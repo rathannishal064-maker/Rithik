@@ -1,1 +1,204 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Harika ❤️</title>
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#160b1b,#421b39,#762d53);
+  color: white;
+  font-family: Georgia,serif;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: appear .8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+h1 {
+  font-size: clamp(32px,8vw,48px);
+  color: #ffb6d5;
+  margin-bottom: 22px;
+  text-shadow: 0 0 15px #ff4f9a;
+}
+
+h2 {
+  color: #ffb6d5;
+  margin-bottom: 15px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.message {
+  max-width: 540px;
+  width: 100%;
+  padding: 28px 22px;
+  border: 1px solid #ff9ec9;
+  border-radius: 22px;
+  background: rgba(255,255,255,.09);
+  box-shadow: 0 0 25px rgba(255,105,170,.2);
+}
+
+button {
+  margin-top: 28px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #ff83b8;
+  color: #351127;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 0 18px #ff83b8;
+  cursor: pointer;
+}
+
+.small {
+  color: #ffd0e3;
+  font-size: 15px;
+  margin-top: 15px;
+}
+
+.photo {
+  width: min(85%,310px);
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 3px solid #ffb6d5;
+  box-shadow: 0 0 25px #ff83b8;
+  margin: 15px 0 25px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 22px;
+  animation: floatUp 7s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {transform:translateY(0);opacity:0}
+  15% {opacity:1}
+  100% {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<section class="page active" id="page1">
+  <div style="font-size:60px">💗</div>
+  <h1>Heyy Harikaaaa!</h1>
+
+  <div class="message">
+    <p>Heyy cutieeee 🥹😘</p>
+    <p class="small">
+      Someone has a special surprise for you...
+    </p>
+  </div>
+
+  <button onclick="nextPage(2)">
+    Open your surprise 💌
+  </button>
+</section>
+
+<section class="page" id="page2">
+  <h1>For my Amor Zinho 💗</h1>
+
+  <div class="message">
+    <p>Heyy cutieeee sorry for everything u my cutieeee pieee 😁😁😁😘🫂♥️</p>
+    <p>I loveee yuh forever and ever ♾️♥️</p>
+    <p>I am always there with u no matter what. I'll stand by your side sweetiee 🤌🏻😘🫂♥️</p>
+    <p>EN OND SATI hag madala okiee 😁😘🫂</p>
+    <p>ummmmmh 💋💋💋</p>
+    <p class="small">Forever yours, Askim ❤️</p>
+  </div>
+
+  <button onclick="nextPage(3)">
+    One more surprise 🥹
+  </button>
+</section>
+
+<section class="page" id="page3">
+  <h1>My Askimmmm! 🥹❤️</h1>
+
+  <img src="IMG-20261206-WA0001.jpg"
+       alt="Harika ❤️"
+       class="photo">
+
+  <div class="message">
+    <h2>My Loveee 😁😘🫂</h2>
+    <p>Advance Happie Bday Baby Gurl! 🥳🐣🫀</p>
+    <p>I loveee yuh forever and ever ♾️♥️</p>
+    <p class="small">Always your cutie pie ❤️</p>
+  </div>
+
+  <p style="margin-top:20px">
+    Made with lots of love 💗
+  </p>
+</section>
+
+<script>
+function nextPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page' + number).classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+
+  const hearts = ['❤️','💗','💕','💖','🫶'];
+
+  heart.innerHTML = hearts[
+    Math.floor(Math.random() * hearts.length)
+  ];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
